@@ -1,0 +1,493 @@
+/* ==========================================================================
+   WILDAN COMPUTER - STYLE SHEET
+   Tema Warna: Premium Dark Mode dengan Aksen Jade Green (#00bfa5)
+   ========================================================================== */
+
+/* RESET & BASE STYLES */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-bg-dark: #0f1115;
+    --color-bg-accent: #171b22;
+    --color-jade: #00bfa5;
+    --color-jade-hover: #009688;
+    --color-text-light: #f5f6f8;
+    --color-text-muted: #a0aec0;
+    --color-card-bg: #1f242e;
+    --font-main: 'Poppins', sans-serif;
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+/* UTILITY CLASSES */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-dark-accent {
+    background-color: var(--color-bg-accent);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-jade {
+    color: var(--color-jade);
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background-color: rgba(0, 191, 165, 0.1);
+    color: var(--color-jade);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* TOMBOL / BUTTONS */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: var(--color-jade);
+    color: #0f1115;
+    padding: 12px 28px;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-jade-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 191, 165, 0.3);
+}
+
+.btn-lg {
+    font-size: 1.1rem;
+    padding: 15px 35px;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(15, 17, 21, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    position: relative;
+    padding: 5px 0;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--color-text-light);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-jade);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(15, 17, 21, 0.95) 40%, rgba(0, 191, 165, 0.08) 100%);
+    padding-top: 80px;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* ABOUT SECTION */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    border-bottom: 4px solid var(--color-jade);
+}
+
+.stat-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-jade);
+    margin-bottom: 5px;
+}
+
+/* KEUNGGULAN SECTION */
+.keunggulan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.keunggulan-card {
+    background-color: var(--color-bg-dark);
+    padding: 30px 20px;
+    border-radius: 8px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.keunggulan-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 191, 165, 0.3);
+}
+
+.keunggulan-icon {
+    font-size: 2rem;
+    color: var(--color-jade);
+    margin-bottom: 20px;
+}
+
+.keunggulan-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.keunggulan-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+/* LAYANAN SECTION */
+.layanan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.layanan-card {
+    background-color: var(--color-card-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    transition: var(--transition);
+    border-top: 4px solid transparent;
+}
+
+.layanan-card:hover {
+    transform: translateY(-10px);
+    border-top-color: var(--color-jade);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.layanan-card-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(0, 191, 165, 0.1);
+    color: var(--color-jade);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+}
+
+.layanan-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.layanan-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* PROSES KERJA SECTION */
+.proses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.proses-card {
+    text-align: center;
+}
+
+.proses-number {
+    width: 70px;
+    height: 70px;
+    background-color: var(--color-jade);
+    color: var(--color-bg-dark);
+    font-size: 1.8rem;
+    font-weight: 700;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px auto;
+    box-shadow: 0 0 0 8px rgba(0, 191, 165, 0.15);
+}
+
+.proses-card p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+/* MARKETPLACE & MEDSOS */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.social-btn.shopee { background-color: #ee4d2d; }
+.social-btn.shopee:hover { background-color: #d33b1c; transform: translateY(-3px); }
+
+.social-btn.tokopedia { background-color: #42b549; }
+.social-btn.tokopedia:hover { background-color: #35973b; transform: translateY(-3px); }
+
+.social-btn.facebook { background-color: #1877f2; }
+.social-btn.facebook:hover { background-color: #125ec2; transform: translateY(-3px); }
+
+/* FOOTER SECTION */
+.footer {
+    background-color: #0a0c0f;
+    padding: 80px 0 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    margin-bottom: 50px;
+}
+
+.footer-info h3 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.footer-text {
+    color: var(--color-text-muted);
+    margin-bottom: 35px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+}
+
+.contact-icon {
+    font-size: 1.3rem;
+    margin-top: 4px;
+}
+
+.contact-item p, .contact-item a {
+    color: var(--color-text-muted);
+}
+
+.contact-item a:hover {
+    color: var(--color-jade);
+}
+
+.cta-box {
+    background-color: var(--color-card-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cta-box h3 { margin-bottom: 15px; }
+.cta-box p { color: var(--color-text-muted); margin-bottom: 25px; }
+
+.footer-bottom {
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* RESPONSIVE DESIGN (MOBILE FRIENDLY) */
+@media (max-width: 992px) {
+    .hero-title { font-size: 2.3rem; }
+    .about-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .layanan-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .section-padding { padding: 60px 0; }
+    .section-title { font-size: 1.7rem; }
+    
+    .nav-toggle { display: block; }
+    .nav-menu {
+        position: absolute;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        background-color: #0f1115;
+        flex-direction: column;
+        text-align: center;
+        transition: var(--transition);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+    }
+    .nav-menu.active { left: 0; }
+    .nav-link { display: block; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.02); }
+    .nav-link::after { display: none; }
+
+    .hero-title { font-size: 1.9rem; }
+    .layanan-grid, .proses-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 1.6rem; }
+    .social-btn { width: 100%; justify-content: center; }
+}
